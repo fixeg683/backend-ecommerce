@@ -84,6 +84,7 @@ class Product(models.Model):
         ("software", "Software"),
         ("game",     "Game"),
         ("movie",    "Movie"),
+        ("series",   "Series"),
         ("ebook",    "E-Book"),
     ]
 
