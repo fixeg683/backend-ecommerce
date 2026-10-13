@@ -24,7 +24,7 @@ class ProductAdmin(admin.ModelAdmin):
         ("Media", {
             "fields": ("image",),
         }),
-        ("Software / Game / Movie File", {
+        ("Software / Game / Movie / Series File", {
             "fields": ("file", "download_url_override"),
             "description": "Upload exe/zip/dmg or paste an external URL.",
         }),
