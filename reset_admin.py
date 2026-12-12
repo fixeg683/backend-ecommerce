@@ -1,31 +1,16 @@
+"""Compatibility entry point for Render's existing build command.
+
+The actual admin provisioning logic lives in the discoverable Django
+management command api.management.commands.createadmin.
+"""
 import os
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.settings")
+
 import django
 
-# Initialize Django environment
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.settings")
 django.setup()
 
-from django.contrib.auth import get_user_model
+from django.core.management import call_command
 
-password = os.environ.get("ADMIN_PASSWORD")
-
-if not password:
-    print("ADMIN_PASSWORD is not set; skipping admin password reset.")
-else:
-    User = get_user_model()
-    username = "admin"
-
-    try:
-        user = User.objects.get(username=username)
-        user.set_password(password)
-        user.is_staff = True
-        user.is_superuser = True
-        user.save()
-        print(f"Successfully updated password for existing user: {username}")
-    except User.DoesNotExist:
-        User.objects.create_superuser(
-            username=username,
-            email="admin@example.com",
-            password=password,
-        )
-        print(f"Successfully created superuser: {username}")
+call_command("createadmin")
